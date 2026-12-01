@@ -1,0 +1,88 @@
+model_type: access-esm1.6
+repository_url: https://github.com/ACCESS-NRI/access-esm1.6-configs/
+start_point: "6e50b756d03ed288ec3458e59991f2b0dda1337f" # release-esm-scen7-m 1.0
+test_path: esm-scen7-m-ensemble # All control and perturbation experiment repositories will be created here; can be relative, absolute or ~ (user-defined)
+repository_directory: esm-scen7-m # Local directory name for the central repository (user-defined)
+
+control_branch_name: template-esm-scen7-m-1.0
+
+# this block of changes is applied to all branches
+Control_Experiment:
+  config.yaml: 
+    sync:
+      base_path:  /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/esm-scen7-m
+      enable: False
+    restart_freq: 1YS
+    project: p66
+    shortpath: /scratch/p66/
+  metadata.yaml:
+    url: https://github.com/ACCESS-NRI/access-esm1.6-experiments
+    long_description: |-
+      ACCESS-ESM1.6 global coupled model configuration running with an interactive carbon cycle under under scenario esm-scen7-m forcings. Scenario forcing data including anthropogenic co2 emissions are primarily sourced from the input4MIPs CMIP7 datasets.
+    frequency:
+      - fx
+      - 1yr
+      - 1mon
+      - 1day
+      - 6hr
+      - 3hr
+      - 1hr
+
+
+# this block of changes is applied to each single branch
+Perturbation_Experiment:
+  Parameter_block1:
+    branches:
+      - esm-scen7-m-1.0-r2i1p1f1
+      - esm-scen7-m-1.0-r3i1p1f1
+      - esm-scen7-m-1.0-r4i1p1f1
+      - esm-scen7-m-1.0-r5i1p1f1
+      - esm-scen7-m-1.0-r6i1p1f1
+      - esm-scen7-m-1.0-r7i1p1f1
+      - esm-scen7-m-1.0-r8i1p1f1
+      - esm-scen7-m-1.0-r9i1p1f1
+      - esm-scen7-m-1.0-r10i1p1f1
+      
+    config.yaml:
+      restart:
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r2i1p1f1-d8a30ca4/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r3i1p1f1-7e8c31ad/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r4i1p1f1-93a39bb3/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r5i1p1f1-33d7dfbf/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r6i1p1f1-295f0b5a/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r7i1p1f1-160950b2/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r8i1p1f1-22a9ee87/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r9i1p1f1-faeb0bae/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r10i1p1f1-c0589abb/restart171
+
+    metadata.yaml:
+      name:
+        - esm-scen7-m-r2i1p1f1-2026.12.01
+        - esm-scen7-m-r3i1p1f1-2026.12.01
+        - esm-scen7-m-r4i1p1f1-2026.12.01
+        - esm-scen7-m-r5i1p1f1-2026.12.01
+        - esm-scen7-m-r6i1p1f1-2026.12.01
+        - esm-scen7-m-r7i1p1f1-2026.12.01
+        - esm-scen7-m-r8i1p1f1-2026.12.01
+        - esm-scen7-m-r9i1p1f1-2026.12.01
+        - esm-scen7-m-r10i1p1f1-2026.12.01
+      parent_experiment: 
+        - d8a30ca4-fbf6-4c00-97b8-4c1b32018f88
+        - 7e8c31ad-092e-46a7-bf3b-a92d43a535a1
+        - 93a39bb3-11a1-48ef-8a8d-7d6e2c451c26
+        - 33d7dfbf-282c-4b53-88ac-271432f7c9b5
+        - 295f0b5a-fd9c-4c54-90ea-cd185e94a9fa
+        - 160950b2-9467-422b-a087-f9bf2e6245fc
+        - 22a9ee87-9ea8-4c7f-b23d-a4f75876dbad
+        - faeb0bae-c885-4572-94cc-688aaaecda5f
+        - c0589abb-3327-496e-84f2-d42003dc7a01
+      parent_experiment_branch_commit:
+        - ff197d5aa35279569cae57de5e6c1ccf568c6bea
+        - 776ed0b8bfd2e73b50cce520ff0128bd6aae4970
+        - c7e45a81d15ab0109d9efc60e1e47ad81a8357be
+        - 06e02afa372549e5f0b13f6781f1edbd82d666ce
+        - 92013b3bf13445436ad5a04c9d3df9d69bc377de
+        - eaee6fe96a898bc187209a306c2255d9eb687de1
+        - 54e2c399cbabac4f56e4fe3475842c669c5fbe42
+        - b413672139c3cb829b0ac36eca710c5948aab33e
+        - ad929f12610fad40fb4e0462b21b9c48604cc93f
