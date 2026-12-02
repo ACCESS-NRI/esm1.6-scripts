@@ -1,6 +1,6 @@
 model_type: access-esm1.6
 repository_url: https://github.com/ACCESS-NRI/access-esm1.6-configs/
-start_point: "6e50b756d03ed288ec3458e59991f2b0dda1337f" # release-esm-scen7-m 1.0
+start_point: "155258085deb55f17ae6e315f30c09772afbe688" # release-esm-scen7-m 1.1
 test_path: esm-scen7-m-ensemble # All control and perturbation experiment repositories will be created here; can be relative, absolute or ~ (user-defined)
 repository_directory: esm-scen7-m # Local directory name for the central repository (user-defined)
 
@@ -18,7 +18,7 @@ Control_Experiment:
   metadata.yaml:
     url: https://github.com/ACCESS-NRI/access-esm1.6-experiments
     long_description: |-
-      ACCESS-ESM1.6 global coupled model configuration running with an interactive carbon cycle under under scenario esm-scen7-m forcings. Scenario forcing data including anthropogenic co2 emissions are primarily sourced from the input4MIPs CMIP7 datasets.
+      ACCESS-ESM1.6 global coupled model configuration running with an interactive carbon cycle under scenario esm-scen7-m forcings. Scenario forcing data including anthropogenic co2 emissions are primarily sourced from the input4MIPs CMIP7 datasets.
     frequency:
       - fx
       - 1yr
