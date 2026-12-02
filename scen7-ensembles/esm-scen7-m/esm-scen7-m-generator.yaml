@@ -33,15 +33,15 @@ Control_Experiment:
 Perturbation_Experiment:
   Parameter_block1:
     branches:
-      - esm-scen7-m-1.0-r2i1p1f1
-      - esm-scen7-m-1.0-r3i1p1f1
-      - esm-scen7-m-1.0-r4i1p1f1
-      - esm-scen7-m-1.0-r5i1p1f1
-      - esm-scen7-m-1.0-r6i1p1f1
-      - esm-scen7-m-1.0-r7i1p1f1
-      - esm-scen7-m-1.0-r8i1p1f1
-      - esm-scen7-m-1.0-r9i1p1f1
-      - esm-scen7-m-1.0-r10i1p1f1
+      - esm-scen7-m-1.1-r2i1p1f1
+      - esm-scen7-m-1.1-r3i1p1f1
+      - esm-scen7-m-1.1-r4i1p1f1
+      - esm-scen7-m-1.1-r5i1p1f1
+      - esm-scen7-m-1.1-r6i1p1f1
+      - esm-scen7-m-1.1-r7i1p1f1
+      - esm-scen7-m-1.1-r8i1p1f1
+      - esm-scen7-m-1.1-r9i1p1f1
+      - esm-scen7-m-1.1-r10i1p1f1
       
     config.yaml:
       restart:
