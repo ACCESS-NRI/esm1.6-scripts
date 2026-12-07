@@ -1,5 +1,5 @@
-test_path: scen7-hl-ensemble
-repository_directory: scen7-hl
+test_path: scen7-m-ensemble
+repository_directory: scen7-m
 keep_uuid: True
 running_branches: # List of experiment branches to run.
   - scen7-m-1.0-r2i1p1f1
