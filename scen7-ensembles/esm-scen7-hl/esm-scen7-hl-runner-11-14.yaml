@@ -1,0 +1,20 @@
+test_path: esm-scen7-hl-ensemble-11-14
+repository_directory: esm-scen7-hl
+keep_uuid: True
+running_branches: # List of experiment branches to run.
+  - esm-scen7-hl-1.1-r11i1p1f1
+  - esm-scen7-hl-1.1-r12i1p1f1
+  - esm-scen7-hl-1.1-r13i1p1f1
+  - esm-scen7-hl-1.1-r14i1p1f1
+
+nruns: # Number of runs for each branch; must match the order of running_branches.
+  - 0
+  - 0
+  - 0
+  - 0
+
+startfrom_restart: #cold here means the restart in config.yaml
+  - cold
+  - cold
+  - cold
+  - cold

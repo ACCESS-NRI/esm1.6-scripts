@@ -1,0 +1,70 @@
+model_type: access-esm1.6
+repository_url: https://github.com/ACCESS-NRI/access-esm1.6-configs/
+start_point: "8bada13a11fca4518298d0cc4f74f96bcb43d1df" # release-esm-scen7-hl 1.1
+test_path: esm-scen7-hl-ensemble-11-14 # All control and perturbation experiment repositories will be created here; can be relative, absolute or ~ (user-defined)
+repository_directory: esm-scen7-hl # Local directory name for the central repository (user-defined)
+
+control_branch_name: template-esm-scen7-hl-1.0
+
+# this block of changes is applied to all branches
+Control_Experiment:
+  config.yaml: 
+    sync:
+      base_path:  /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/esm-scen7-hl
+      enable: False
+    restart_freq: 1YS
+    project: p66
+    shortpath: /scratch/p66/
+  metadata.yaml:
+    url: https://github.com/ACCESS-NRI/access-esm1.6-experiments
+    long_description: |-
+      ACCESS-ESM1.6 global coupled model configuration running with an interactive carbon cycle under scenario esm-scen7-hl forcings. Scenario forcing data including anthropogenic co2 emissions are primarily sourced from the input4MIPs CMIP7 datasets.
+    frequency:
+      - fx
+      - 1yr
+      - 1mon
+      - 1day
+      - 6hr
+      - 3hr
+      - 1hr
+
+
+# this block of changes is applied to each single branch
+Perturbation_Experiment:
+  Parameter_block1:
+    branches:
+      - esm-scen7-hl-1.1-r11i1p1f1
+      - esm-scen7-hl-1.1-r12i1p1f1
+      - esm-scen7-hl-1.1-r13i1p1f1
+      - esm-scen7-hl-1.1-r14i1p1f1
+      
+    config.yaml:
+      restart:
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r11i1p1f1-de7b1f04/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r12i1p1f1-090a952e/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r13i1p1f1-9a7e54df/restart171
+        - /g/data/p73/archive/CMIP7/ACCESS-ESM1-6/production/ensemble-esm-historical/esm-historical-esm-historical-1.1-r14i1p1f1-d7b1858e/restart171
+
+    metadata.yaml:
+      name:
+        - esm-scen7-hl-r11i1p1f1-2026.12.01
+        - esm-scen7-hl-r12i1p1f1-2026.12.01
+        - esm-scen7-hl-r13i1p1f1-2026.12.01
+        - esm-scen7-hl-r14i1p1f1-2026.12.01
+      parent_experiment:
+        - de7b1f04-256e-45b8-886c-0cc9d4ed21b1
+        - 090a952e-906c-4d47-a208-b6a41e13fdb3
+        - 9a7e54df-7b36-40db-b7ad-88c9e505f879
+        - d7b1858e-6a12-469c-a4f3-671a9e051b2c
+      parent_experiment_branch_commit:
+        - 3b8599093314aef34f9f3f2dbf0914cbb6e09d83
+        - 02ccbd0fb11e271ad6340c609b441c2cc5fb7686
+        - ece66a806f1cb70260011c1d2069959474d1ee7a
+        - a88fe5fd5326318c95adf0c4c319a405a138dc9d
+      url:
+        - https://github.com/ACCESS-NRI/access-esm1.6-experiments
+        - https://github.com/ACCESS-NRI/access-esm1.6-experiments
+        - https://github.com/ACCESS-NRI/access-esm1.6-experiments
+        - https://github.com/ACCESS-NRI/access-esm1.6-experiments
+
+
